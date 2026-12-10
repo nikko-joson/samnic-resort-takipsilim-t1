@@ -1,39 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-const pkgs = [['Sunset Dinner', 'Garden table, 3-course set, live acoustic', '₱1,450', 'per person'], ['Garden Day Pass', 'Grounds, hammocks and a welcome drink', '₱650', 'per person'], ['Stay and Sunset', 'Cottage, dinner for two, breakfast', '₱6,800', 'per night'], ['Wedding Garden', 'Ceremony and reception up to 100 guests', '₱85,000', 'package']];
-const faqs = [['What time is sunset?', 'Roughly 5:30 PM to 6:15 PM depending on the season. We suggest arriving by 4:30 PM.'], ['Can we book the garden for a wedding?', 'Yes. Ceremony lawn, reception pavilion and in-house catering are available.'], ['Is it good for kids?', 'Yes. Kids under 5 eat free from the set menu.']];
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { site } from '../data/site';
+const evening = [
+  ['sun', '4:30 PM', 'Arrive and settle', 'Pick a terrace seat and order a coffee.'],
+  ['camera', '5:30 PM', 'Golden hour', 'The sky turns orange over the western slope.'],
+  ['bowl', '6:30 PM', 'Set dinner', 'Grilled mains served in the garden.'],
+  ['fire', '8:00 PM', 'Bonfire lounge', 'Blankets and a fire pit until closing.'],
+];
+const stays = [
+  ['Garden Cottage', '₱5,400', 'bed', 'bg-brand text-brand-ink md:col-span-3'],
+  ['Terrace Room', '₱6,900', 'moon', 'bg-gradient-to-br from-[#c2410c] to-[#7a1f4a] text-white md:col-span-3'],
+  ['Family Villa', '₱12,500', 'users', 'bg-accent-soft md:col-span-6'],
+];
 ---
-<Base title="Takipsilim Garden Resort | Sample concept" description="Sunset garden resort for dinners, stays and weddings in Tagaytay. Sample concept by Samnic Digital.">
-  <header class="absolute inset-x-0 top-0 z-20"><div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 text-white"><a href="#" class="font-display text-xl font-semibold">Takipsilim</a><nav aria-label="Main" class="hidden gap-7 text-sm md:flex"><a href="#packages" class="hover:text-ember-bright">Packages</a><a href="#weddings" class="hover:text-ember-bright">Weddings</a><a href="#faq" class="hover:text-ember-bright">FAQ</a><a href="#visit" class="hover:text-ember-bright">Visit</a></nav><a href="#reserve" class="rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-ember-bright active:scale-[0.98]">Reserve</a></div></header>
-  <main id="main">
-    <section class="relative overflow-hidden bg-deep text-white">
-      <div class="mx-auto grid min-h-[100dvh] max-w-6xl items-center gap-10 px-5 pb-16 pt-28 md:grid-cols-[1fr_1.15fr]">
-        <div class="reveal"><p class="mb-5 inline-block rounded-full border border-white/25 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/80">Garden resort · Tagaytay</p><h1 class="text-5xl leading-[1.02] md:text-7xl">Stay for the<br /><span class="text-ember-bright">golden hour.</span></h1><p class="mt-6 max-w-md text-lg text-white/75">Garden dinners, cottage stays and weddings under a sunset sky. Packages and prices upfront.</p><div class="mt-8 flex flex-wrap gap-3"><a href="#reserve" class="rounded-full bg-ember px-7 py-3.5 font-semibold transition hover:bg-ember-bright active:scale-[0.98]">Reserve a table</a><a href="#packages" class="rounded-full border border-white/30 px-7 py-3.5 font-semibold hover:bg-white/10">See packages</a></div></div>
-        <div class="reveal rounded-[2rem] bg-white/10 p-1.5 ring-1 ring-white/15 md:translate-y-6"><img src="/img/hero-dusk.webp" alt="Garden restaurant terrace with string lights under an orange sunset sky" class="aspect-[4/3] w-full rounded-[1.65rem] object-cover" fetchpriority="high" /></div>
-      </div>
-    </section>
+<Base>
+  <section class="mx-auto grid min-h-[100dvh] max-w-6xl items-center gap-10 px-5 pb-12 pt-24 md:grid-cols-[1.1fr_0.9fr]">
+    <div class="reveal order-2 md:order-1">
+      <h1 class="text-5xl md:text-7xl">Dinner while the sky turns orange.</h1>
+      <p class="mt-5 max-w-[42ch] text-lg text-muted">A garden above the ridge for sunset dinners, weddings and weekend stays.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-6"><Button href="/inquire" label={site.cta} /><a href="/rates" class="font-semibold underline underline-offset-4">See rates</a></div>
+    </div>
+    <div class="order-1 md:order-2"><img src="/img/hero-dusk.webp" alt="Garden terrace at dusk with warm string lights and a glowing orange sky" class="mx-auto aspect-[3/4] max-h-[70dvh] w-full max-w-md rounded-t-full rounded-b-[2rem] object-cover" fetchpriority="high" /></div>
+  </section>
 
-    <section id="packages" class="mx-auto max-w-6xl px-5 py-24"><div class="reveal mb-10"><h2 class="text-4xl md:text-5xl">Choose your evening.</h2><p class="mt-3 text-ink/60">Sample rates for concept only.</p></div>
-      <div class="divide-y divide-line border-y border-line">{pkgs.map(([t, d, p, u]) => (<article class="reveal grid items-center gap-2 py-7 md:grid-cols-[1.2fr_2fr_auto] md:gap-8"><h3 class="text-2xl">{t}</h3><p class="text-ink/65">{d}</p><p class="font-display text-3xl font-semibold text-ember md:text-right">{p}<span class="ml-2 text-sm font-normal text-ink/50">{u}</span></p></article>))}</div></section>
+  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="pk-h">
+    <h2 id="pk-h" class="reveal text-4xl md:text-5xl">What an evening costs.</h2>
+    <div class="mt-10 divide-y divide-line">
+      {site.rates[0].rows.map(([a, b], i) => <div class="reveal flex items-baseline justify-between gap-6 py-6" style={`--i:${i}`}><span class="text-xl md:text-2xl">{a}</span><span class="font-display text-3xl font-semibold text-accent md:text-4xl">{b}</span></div>)}
+    </div>
+  </section>
 
-    <section id="weddings" class="bg-plum text-white"><div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-2"><img src="/img/wedding.webp" alt="Garden wedding aisle with white chairs and a white floral arch among palm trees" class="reveal aspect-[3/2] w-full rounded-3xl object-cover" loading="lazy" /><div class="reveal"><h2 class="text-4xl md:text-5xl">Say yes in the garden.</h2><p class="mt-4 text-white/75">Ceremony lawn, reception pavilion, in-house catering and a coordinator. Up to 100 guests.</p><ul class="mt-6 space-y-2 text-white/85"><li>Sunset ceremony slot</li><li>Bridal cottage for the day</li><li>Sound and lights included</li></ul><a href="#reserve" class="mt-8 inline-block rounded-full bg-ember px-7 py-3.5 font-semibold transition hover:bg-ember-bright active:scale-[0.98]">Ask about a date</a></div></div></section>
+  <section class="relative isolate flex min-h-[80dvh] items-center overflow-hidden px-5 py-24" aria-labelledby="wd-h">
+    <img src="/img/wedding.webp" alt="Outdoor garden wedding setup under a pergola at golden hour" class="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#1d0b27]/90 via-[#1d0b27]/60 to-transparent"></div>
+    <div class="reveal mx-auto w-full max-w-6xl text-white"><h2 id="wd-h" class="max-w-xl text-4xl md:text-6xl">Get married under the pergola.</h2><p class="mt-4 max-w-[40ch] text-white/85">Ceremony and reception for up to 120 guests, from ₱180,000.</p><div class="mt-8"><Button href="/inquire" label="Ask about dates" /></div></div>
+  </section>
 
-    <section id="reserve" class="mx-auto max-w-3xl px-5 py-24"><div class="reveal text-center"><h2 class="text-4xl md:text-5xl">Reserve your evening</h2><p class="mt-3 text-ink/65">One form. We reply within a day.</p></div>
-      <form id="inq" class="reveal mt-10 grid gap-4 rounded-[1.75rem] bg-white p-6 ring-1 ring-line md:grid-cols-2 md:p-8">
-        <label class="grid gap-1.5 text-sm font-semibold">Name<input required class="rounded-xl border border-line px-4 py-3 font-normal" /></label>
-        <label class="grid gap-1.5 text-sm font-semibold">Mobile number<input required inputmode="tel" class="rounded-xl border border-line px-4 py-3 font-normal" /></label>
-        <label class="grid gap-1.5 text-sm font-semibold">Date<input required type="date" class="rounded-xl border border-line px-4 py-3 font-normal" /></label>
-        <label class="grid gap-1.5 text-sm font-semibold">Guests<input required type="number" min="1" class="rounded-xl border border-line px-4 py-3 font-normal" /></label>
-        <label class="grid gap-1.5 text-sm font-semibold md:col-span-2">Package<select class="rounded-xl border border-line px-4 py-3 font-normal"><option>Sunset Dinner</option><option>Garden Day Pass</option><option>Stay and Sunset</option><option>Wedding Garden</option></select></label>
-        <label class="grid gap-1.5 text-sm font-semibold md:col-span-2">Message<textarea rows="3" class="rounded-xl border border-line px-4 py-3 font-normal"></textarea></label>
-        <p class="text-xs text-ink/55 md:col-span-2">By sending, you agree we may contact you about this inquiry under the Data Privacy Act of 2012.</p>
-        <button class="rounded-full bg-ember px-7 py-3.5 font-semibold text-white transition hover:bg-ember-bright active:scale-[0.98] md:col-span-2">Send inquiry</button>
-        <p id="ok" class="hidden text-sm text-ember md:col-span-2">Sample form: no message was sent.</p></form></section>
+  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="ev-h">
+    <h2 id="ev-h" class="reveal text-4xl md:text-5xl">How the evening unfolds.</h2>
+    <ol class="mt-12 grid gap-8 md:grid-cols-4">
+      {evening.map(([ic, t, h, d], i) => <li class="reveal md:border-t md:border-line md:pt-6" style={`--i:${i}`}><Icon name={ic} class="h-8 w-8 text-accent" /><p class="mt-5 font-display text-3xl font-semibold">{t}</p><h3 class="mt-2 text-lg font-semibold">{h}</h3><p class="mt-1 text-muted">{d}</p></li>)}
+    </ol>
+  </section>
 
-    <section id="faq" class="mx-auto max-w-3xl px-5 pb-24"><h2 class="text-3xl md:text-4xl">Good to know</h2><div class="mt-6 divide-y divide-line border-y border-line">{faqs.map(([q, a]) => (<details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">{q}<span class="text-ember transition group-open:rotate-45">+</span></summary><p class="mt-3 text-ink/70">{a}</p></details>))}</div></section>
+  <section class="mx-auto max-w-6xl px-5 pb-24 md:pb-32" aria-labelledby="st-h">
+    <h2 id="st-h" class="reveal text-4xl md:text-5xl">Stay the night.</h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-6">
+      {stays.map(([n, p, ic, tone], i) => <div class={`reveal lift flex min-h-52 flex-col justify-between rounded-[2rem] p-8 ${tone}`} style={`--i:${i}`}><Icon name={ic} class="h-9 w-9" /><div class="flex items-end justify-between gap-4"><h3 class="text-2xl md:text-3xl">{n}</h3><p class="font-display text-2xl font-semibold">{p}</p></div></div>)}
+    </div>
+  </section>
 
-    <section id="visit" class="bg-deep text-white"><div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2"><div><h2 class="text-3xl md:text-4xl">Visit</h2><p class="mt-3 text-white/70">About 1.5 to 2 hours from Manila. Sample address for concept only.</p></div><ul class="space-y-3 text-white/85"><li>By car: SLEX to Calamba, then up the Tagaytay ridge road.</li><li>By bus: Tagaytay bound, then a short tricycle ride.</li><li>Parking: free, 60 cars.</li></ul></div></section>
-  </main>
-  <footer class="bg-deep px-5 py-8 text-center text-xs text-white/50">Takipsilim Garden Resort is a sample concept by Samnic Digital. Not a real business.</footer>
-  <script is:inline>document.getElementById('inq').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('ok').classList.remove('hidden'); });</script>
+  <section class="bg-brand px-5 py-24 text-brand-ink md:py-32" aria-labelledby="inq-h">
+    <div class="mx-auto max-w-3xl"><h2 id="inq-h" class="reveal text-4xl md:text-5xl">Reserve your evening.</h2><p class="mt-3 opacity-80">One form. We reply within a day.</p><div class="mt-10 rounded-[2rem] bg-surface p-2 text-fg"><div class="rounded-[1.5rem] p-6 md:p-8"><InquiryForm site={site} /></div></div></div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="faq-h">
+    <div class="grid gap-10 md:grid-cols-[1fr_1.5fr]"><h2 id="faq-h" class="reveal text-4xl md:text-5xl md:sticky md:top-28 md:self-start">Good to know.</h2><div class="reveal"><Faq items={site.faqs.slice(0, 4)} /><a href="/faq" class="mt-6 inline-block text-sm font-semibold underline underline-offset-4">More questions</a></div></div>
+  </section>
+
+  <section class="bg-surface2 px-5 py-20 md:py-28" aria-labelledby="here-h">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><h2 id="here-h" class="reveal font-display text-6xl md:text-8xl">{site.driveTime}</h2><p class="reveal mt-3 text-muted">From Manila via SLEX and the ridge road.</p></div><Button href="/getting-here" label="Get directions" /></div>
+  </section>
 </Base>
