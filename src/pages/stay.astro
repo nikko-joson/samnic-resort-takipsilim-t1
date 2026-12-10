@@ -1,0 +1,16 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+<Shell title="Stay" sky="sky-4">
+  <section class="px-5 pb-24 pt-32 md:px-[max(2rem,calc((100vw-72rem)/2))]">
+    <h1 class="reveal max-w-3xl text-5xl md:text-7xl">Stay the night after the sun goes down.</h1>
+    <p class="muted reveal mt-5 max-w-[44ch] text-lg">Check-in 3:00 PM, check-out 12:00 noon. Breakfast is included.</p>
+    <div class="mt-14 divide-y" style="--tw-divide-opacity:1">
+      {site.stays.map((s, i) => <article class="reveal grid items-center gap-4 py-10 md:grid-cols-[auto_1fr_auto]" style={`--i:${i}; border-top:1px solid var(--line)`}><Icon name={s.icon} class="acc h-10 w-10" /><div><h2 class="text-3xl md:text-4xl">{s.name}</h2><p class="muted mt-2 max-w-[48ch]">{s.text} Sleeps {s.guests.replace(' guests', '')}.</p></div><p class="font-display text-4xl font-semibold acc">{s.price}</p></article>)}
+    </div>
+    <p class="muted text-sm">Sample rates for concept purposes only. Extra guest is ₱900.</p>
+    <div class="mt-10"><a href="/reserve" class="btn">{site.cta}<span class="orb"><Icon name="arrow" /></span></a></div>
+  </section>
+</Shell>

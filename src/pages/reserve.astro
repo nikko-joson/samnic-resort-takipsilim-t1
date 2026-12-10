@@ -1,0 +1,30 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { site } from '../data/site';
+---
+<Shell title="Reserve" sky="sky-4">
+  <section class="mx-auto max-w-2xl px-5 pb-24 pt-32">
+    <h1 class="reveal text-5xl md:text-6xl">Reserve your evening.</h1>
+    <p class="muted mt-4">One form. We reply within a day with availability and your total.</p>
+    <form id="f" novalidate class="mt-10 space-y-6">
+      <div><label for="n" class="mb-2 block font-semibold">Full name</label><input id="n" name="name" required autocomplete="name" class="field" /><p class="err" hidden></p></div>
+      <div><label for="m" class="mb-2 block font-semibold">Mobile number</label><input id="m" name="mobile" required inputmode="tel" autocomplete="tel" class="field" /><p class="err" hidden></p></div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div><label for="k" class="mb-2 block font-semibold">What is it for</label><select id="k" name="kind" class="field">{site.formOptions.map((o) => <option>{o}</option>)}</select></div>
+        <div><label for="d" class="mb-2 block font-semibold">Preferred date</label><input id="d" name="date" type="date" required class="field" /><p class="err" hidden></p></div>
+      </div>
+      <div><label for="g" class="mb-2 block font-semibold">Number of guests</label><input id="g" name="guests" type="number" min="1" required class="field" /><p class="err" hidden></p></div>
+      <p class="muted text-sm">By sending this you agree to our <a href="/privacy" class="link">privacy notice</a> under the Data Privacy Act of 2012.</p>
+      <button class="btn" type="submit">Send inquiry<span class="orb"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32Z"/></svg></span></button>
+    </form>
+    <p id="ok" hidden class="card mt-8 rounded-[2rem] p-6">Thank you. This is a sample form, so nothing was sent. On a live site you would hear back within a day.</p>
+  </section>
+  <script is:inline>
+    const f = document.getElementById('f');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); let bad = false;
+      f.querySelectorAll('[required]').forEach((i) => { const p = i.parentElement.querySelector('.err'); const miss = !i.value.trim(); i.setAttribute('aria-invalid', miss); if (p) { p.hidden = !miss; p.textContent = miss ? 'Please fill this in.' : ''; } if (miss) bad = true; });
+      if (!bad) { f.hidden = true; document.getElementById('ok').hidden = false; }
+    });
+  </script>
+</Shell>

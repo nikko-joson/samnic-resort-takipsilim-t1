@@ -1,68 +1,44 @@
 ---
-import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
+import Shell from '../layouts/Shell.astro';
 import Icon from '../components/Icon.astro';
-import Faq from '../components/Faq.astro';
-import InquiryForm from '../components/InquiryForm.astro';
 import { site } from '../data/site';
-const evening = [
-  ['sun', '4:30 PM', 'Arrive and settle', 'Pick a terrace seat and order a coffee.'],
-  ['camera', '5:30 PM', 'Golden hour', 'The sky turns orange over the western slope.'],
-  ['bowl', '6:30 PM', 'Set dinner', 'Grilled mains served in the garden.'],
-  ['fire', '8:00 PM', 'Bonfire lounge', 'Blankets and a fire pit until closing.'],
-];
-const stays = [
-  ['Garden Cottage', '₱5,400', 'bed', 'bg-brand text-brand-ink md:col-span-3'],
-  ['Terrace Room', '₱6,900', 'moon', 'bg-gradient-to-br from-[#c2410c] to-[#7a1f4a] text-white md:col-span-3'],
-  ['Family Villa', '₱12,500', 'users', 'bg-accent-soft md:col-span-6'],
-];
+const groups = [['Sunset dining', site.dining], ['Weddings', site.weddings]];
 ---
-<Base>
-  <section class="mx-auto grid min-h-[100dvh] max-w-6xl items-center gap-10 px-5 pb-12 pt-24 md:grid-cols-[1.1fr_0.9fr]">
+<Shell>
+  <section id="arrive" class="sky-1 sky mx-auto grid min-h-[100dvh] max-w-none items-center gap-10 px-5 pb-16 pt-24 md:grid-cols-[1.1fr_0.9fr] md:px-[max(2rem,calc((100vw-72rem)/2))]">
     <div class="reveal order-2 md:order-1">
-      <h1 class="text-5xl md:text-7xl">Dinner while the sky turns orange.</h1>
-      <p class="mt-5 max-w-[42ch] text-lg text-muted">A garden above the ridge for sunset dinners, weddings and weekend stays.</p>
-      <div class="mt-8 flex flex-wrap items-center gap-6"><Button href="/inquire" label={site.cta} /><a href="/rates" class="font-semibold underline underline-offset-4">See rates</a></div>
+      <p class="font-display text-7xl font-light acc md:text-9xl">4:00</p>
+      <h1 class="mt-4 text-5xl md:text-7xl">Dinner while the sky turns orange.</h1>
+      <p class="muted mt-5 max-w-[42ch] text-lg">A garden above the ridge for sunset dinners, weddings and weekend stays.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-6"><a href="/reserve" class="btn">{site.cta}<span class="orb"><Icon name="arrow" /></span></a><a href="#golden" class="link">See what it costs</a></div>
     </div>
-    <div class="order-1 md:order-2"><img src="/img/hero-dusk.webp" alt="Garden terrace at dusk with warm string lights and a glowing orange sky" class="mx-auto aspect-[3/4] max-h-[70dvh] w-full max-w-md rounded-t-full rounded-b-[2rem] object-cover" fetchpriority="high" /></div>
+    <div class="order-1 md:order-2"><img src="/img/hero-dusk.webp" alt="Garden terrace at dusk with warm string lights and a glowing orange sky" class="mx-auto aspect-[3/4] max-h-[68dvh] w-full max-w-md rounded-t-full rounded-b-[2rem] object-cover" fetchpriority="high" /></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="pk-h">
-    <h2 id="pk-h" class="reveal text-4xl md:text-5xl">What an evening costs.</h2>
-    <div class="mt-10 divide-y divide-line">
-      {site.rates[0].rows.map(([a, b], i) => <div class="reveal flex items-baseline justify-between gap-6 py-6" style={`--i:${i}`}><span class="text-xl md:text-2xl">{a}</span><span class="font-display text-3xl font-semibold text-accent md:text-4xl">{b}</span></div>)}
+  <section id="golden" class="sky-2 sky px-5 py-24 md:px-[max(2rem,calc((100vw-72rem)/2))] md:py-32">
+    <div class="grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
+      <div class="reveal md:sticky md:top-28 md:self-start"><p class="font-display text-7xl font-light acc md:text-9xl">5:30</p><h2 class="mt-4 text-4xl md:text-5xl">Golden hour, priced plainly.</h2><p class="muted mt-4 max-w-[36ch]">Open a drawer to see the rates. No hidden service charge.</p></div>
+      <div class="reveal space-y-3">
+        {groups.map(([t, rows], i) => (
+          <details open={i === 0} class="card rounded-[2rem] p-2"><summary class="flex items-center justify-between rounded-[1.5rem] px-6 py-5"><span class="font-display text-2xl">{t}</span><span class="plus acc"><Icon name="plus" class="h-7 w-7" /></span></summary>
+            <dl class="px-6 pb-4">{rows.map(([a, b]) => <div class="flex items-baseline justify-between gap-6 border-t py-4" style="border-color:var(--line)"><dt class="text-lg">{a}</dt><dd class="font-display text-2xl font-semibold acc">{b}</dd></div>)}</dl></details>
+        ))}
+        <p class="muted pt-2 text-sm">Sample rates for concept purposes only.</p>
+      </div>
     </div>
   </section>
 
-  <section class="relative isolate flex min-h-[80dvh] items-center overflow-hidden px-5 py-24" aria-labelledby="wd-h">
+  <section id="dinner" class="sky-3 sky relative isolate flex min-h-[100dvh] items-end overflow-hidden px-5 pb-20 pt-24 md:px-[max(2rem,calc((100vw-72rem)/2))]">
     <img src="/img/wedding.webp" alt="Outdoor garden wedding setup under a pergola at golden hour" class="absolute inset-0 -z-10 h-full w-full object-cover" loading="lazy" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#1d0b27]/90 via-[#1d0b27]/60 to-transparent"></div>
-    <div class="reveal mx-auto w-full max-w-6xl text-white"><h2 id="wd-h" class="max-w-xl text-4xl md:text-6xl">Get married under the pergola.</h2><p class="mt-4 max-w-[40ch] text-white/85">Ceremony and reception for up to 120 guests, from ₱180,000.</p><div class="mt-8"><Button href="/inquire" label="Ask about dates" /></div></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#2a0f2e] via-[#2a0f2e]/55 to-transparent"></div>
+    <div class="reveal text-white"><p class="font-display text-7xl font-light md:text-9xl" style="color:#ffb27d">6:30</p><h2 class="mt-4 max-w-2xl text-4xl md:text-6xl">Say yes under the pergola.</h2><p class="mt-4 max-w-[42ch] text-white/85">Ceremony and reception for up to 120 guests, from ₱180,000.</p><div class="mt-8"><a href="/weddings" class="btn">See wedding packages<span class="orb"><Icon name="arrow" /></span></a></div></div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="ev-h">
-    <h2 id="ev-h" class="reveal text-4xl md:text-5xl">How the evening unfolds.</h2>
-    <ol class="mt-12 grid gap-8 md:grid-cols-4">
-      {evening.map(([ic, t, h, d], i) => <li class="reveal md:border-t md:border-line md:pt-6" style={`--i:${i}`}><Icon name={ic} class="h-8 w-8 text-accent" /><p class="mt-5 font-display text-3xl font-semibold">{t}</p><h3 class="mt-2 text-lg font-semibold">{h}</h3><p class="mt-1 text-muted">{d}</p></li>)}
-    </ol>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 pb-24 md:pb-32" aria-labelledby="st-h">
-    <h2 id="st-h" class="reveal text-4xl md:text-5xl">Stay the night.</h2>
-    <div class="mt-10 grid gap-4 md:grid-cols-6">
-      {stays.map(([n, p, ic, tone], i) => <div class={`reveal lift flex min-h-52 flex-col justify-between rounded-[2rem] p-8 ${tone}`} style={`--i:${i}`}><Icon name={ic} class="h-9 w-9" /><div class="flex items-end justify-between gap-4"><h3 class="text-2xl md:text-3xl">{n}</h3><p class="font-display text-2xl font-semibold">{p}</p></div></div>)}
+  <section id="bonfire" class="sky-4 sky px-5 py-24 md:px-[max(2rem,calc((100vw-72rem)/2))] md:py-32">
+    <div class="reveal"><p class="font-display text-7xl font-light acc md:text-9xl">8:00</p><h2 class="mt-4 max-w-xl text-4xl md:text-5xl">Stay for the fire pit, then stay the night.</h2></div>
+    <div class="snap -mx-5 mt-12 flex gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
+      {site.stays.map((s, i) => <article class="card reveal flex min-h-72 w-[82%] shrink-0 snap-start flex-col justify-between rounded-[2rem] p-7 md:w-[26rem]" style={`--i:${i}`}><Icon name={s.icon} class="acc h-9 w-9" /><div><h3 class="text-3xl">{s.name}</h3><p class="muted mt-2">{s.text}</p><p class="mt-6 font-display text-3xl font-semibold acc">{s.price}<span class="muted ml-2 text-base font-normal">{s.guests}</span></p></div></article>)}
     </div>
+    <div class="reveal mt-16 flex flex-wrap items-center gap-6"><a href="/reserve" class="btn">{site.cta}<span class="orb"><Icon name="arrow" /></span></a><a href="/stay" class="link">Compare the rooms</a></div>
   </section>
-
-  <section class="bg-brand px-5 py-24 text-brand-ink md:py-32" aria-labelledby="inq-h">
-    <div class="mx-auto max-w-3xl"><h2 id="inq-h" class="reveal text-4xl md:text-5xl">Reserve your evening.</h2><p class="mt-3 opacity-80">One form. We reply within a day.</p><div class="mt-10 rounded-[2rem] bg-surface p-2 text-fg"><div class="rounded-[1.5rem] p-6 md:p-8"><InquiryForm site={site} /></div></div></div>
-  </section>
-
-  <section class="mx-auto max-w-6xl px-5 py-24 md:py-32" aria-labelledby="faq-h">
-    <div class="grid gap-10 md:grid-cols-[1fr_1.5fr]"><h2 id="faq-h" class="reveal text-4xl md:text-5xl md:sticky md:top-28 md:self-start">Good to know.</h2><div class="reveal"><Faq items={site.faqs.slice(0, 4)} /><a href="/faq" class="mt-6 inline-block text-sm font-semibold underline underline-offset-4">More questions</a></div></div>
-  </section>
-
-  <section class="bg-surface2 px-5 py-20 md:py-28" aria-labelledby="here-h">
-    <div class="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><h2 id="here-h" class="reveal font-display text-6xl md:text-8xl">{site.driveTime}</h2><p class="reveal mt-3 text-muted">From Manila via SLEX and the ridge road.</p></div><Button href="/getting-here" label="Get directions" /></div>
-  </section>
-</Base>
+</Shell>

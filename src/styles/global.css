@@ -1,23 +1,51 @@
 @import "tailwindcss";
 @import "@fontsource-variable/outfit";
 @import "@fontsource-variable/plus-jakarta-sans";
-@import "./base.css";
 
 @theme {
   --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.32, 0.72, 0, 1);
 }
-:root {
-  --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --bg: #f6f1f8; --fg: #1d0b27; --muted: #5a4766; --surface: #ffffff; --surface2: #ebe0f0;
-  --line: #dccbe5; --field-line: #85709a; --brand: #2a1236; --brand-ink: #f3e9f7;
-  --accent: #c2410c; --accent-hover: #d9500f; --accent-ink: #ffffff; --accent-soft: #fbe3d3; --error: #b42318;
-}
+html { scroll-behavior: smooth; background: #1d0b27; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.02; font-weight: 500; }
+
+/* Sky stops: the page moves from late afternoon to night. Deliberate one-way theme shift. */
+.sky-1 { --bg:#fcebd9; --fg:#2a1236; --muted:#6a4452; --card:#fff6ec; --line:#ecc9a8; --btn:#2a1236; --btn-fg:#fcebd9; --acc:#a8300a; }
+.sky-2 { --bg:#f6b987; --fg:#2a1236; --muted:#552836; --card:#fbd2ae; --line:#df9660; --btn:#2a1236; --btn-fg:#f9d7b8; --acc:#8a2704; }
+.sky-3 { --bg:#5a2158; --fg:#fbeaf2; --muted:#e8cbe0; --card:#6c2f69; --line:#8d4e89; --btn:#ff9a5c; --btn-fg:#2a1004; --acc:#ffb27d; }
+.sky-4 { --bg:#1d0b27; --fg:#f3e8f7; --muted:#c7b4d4; --card:#2a1436; --line:#47285b; --btn:#ff9a5c; --btn-fg:#2a1004; --acc:#ff9a5c; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #150a1d; --fg: #f1e8f5; --muted: #b8a6c4; --surface: #20102c; --surface2: #2b173a;
-    --line: #3b2450; --field-line: #8b76a0; --brand: #1d0b27; --brand-ink: #f1e8f5;
-    --accent: #ff8a4c; --accent-hover: #ffa070; --accent-ink: #2a1004; --accent-soft: #46230f; --error: #ff8f85;
-  }
+  .sky-1 { --bg:#2e1535; --fg:#fbe9dc; --muted:#d2b8c4; --card:#3a1b42; --line:#5a3363; --btn:#ff9a5c; --btn-fg:#2a1004; --acc:#ffb27d; }
+  .sky-2 { --bg:#4a1d4d; --fg:#fbe9dc; --muted:#e1c3d2; --card:#5a2a5c; --line:#7b4580; --btn:#ff9a5c; --btn-fg:#2a1004; --acc:#ffb27d; }
+}
+.sky { background: var(--bg); color: var(--fg); }
+.muted { color: var(--muted); }
+.acc { color: var(--acc); }
+.card { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+
+.btn { display:inline-flex; align-items:center; gap:.75rem; padding:.5rem .5rem .5rem 1.5rem; border-radius:9999px; background:var(--btn); color:var(--btn-fg); font-weight:600; white-space:nowrap; transition: transform .6s var(--ease-out-soft), filter .6s var(--ease-out-soft); }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: scale(.98); }
+.btn .orb { display:grid; place-items:center; width:2.25rem; height:2.25rem; border-radius:9999px; background: color-mix(in srgb, var(--btn-fg) 18%, transparent); transition: transform .6s var(--ease-out-soft); }
+.btn:hover .orb { transform: translate(3px,-1px) scale(1.06); }
+.btn svg, .orb svg { width:1.1rem; height:1.1rem; fill:currentColor; }
+.link { text-decoration: underline; text-underline-offset: 4px; font-weight:600; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; border-radius: 6px; }
+
+.reveal { opacity:0; transform: translateY(28px); filter: blur(6px); transition: opacity .9s var(--ease-out-soft), transform .9s var(--ease-out-soft), filter .9s var(--ease-out-soft); transition-delay: calc(var(--i,0) * 80ms); }
+.reveal.in { opacity:1; transform:none; filter:none; }
+.snap { scroll-snap-type:x mandatory; scrollbar-width:none; } .snap::-webkit-scrollbar{display:none}
+details > summary { list-style:none; cursor:pointer; } details > summary::-webkit-details-marker{display:none}
+details[open] .plus { transform: rotate(45deg); } .plus { transition: transform .5s var(--ease-out-soft); }
+
+.field { width:100%; border-radius:1rem; background:var(--card); color:var(--fg); padding:.9rem 1rem; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fg) 55%, transparent); }
+.field[aria-invalid="true"] { box-shadow: 0 0 0 2px #ff8f85; }
+.err { color:#ffb3ab; font-size:.875rem; margin-top:.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  .reveal { opacity:1; transform:none; filter:none; transition:none; }
+  .btn, .btn .orb, .plus { transition:none; }
 }
