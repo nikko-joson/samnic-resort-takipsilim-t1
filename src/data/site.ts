@@ -1,7 +1,7 @@
 export const site = {
   name: 'Takipsilim Garden Resort',
   url: 'https://samnic-resort-takipsilim-t1.pages.dev',
-  description: 'Garden resort for sunset dinners, weddings and weekend stays near Tagaytay. Sample concept by Samnic Digital.',
+  description: 'Garden resort for sunset dinners, weddings and weekend stays near Tagaytay. Concept design by Samnic Digital.',
   cta: 'Reserve a table',
   footNote: 'A sunset garden for dinners, weddings and weekend stays.',
   nav: [['Evening', '/'], ['Weddings', '/weddings'], ['Stay', '/stay'], ['Visit', '/visit']],
